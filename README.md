@@ -19,6 +19,8 @@ Your settings and language are saved in your browser. Languages: Español, Engli
 
 | Option | What it does |
 | --- | --- |
+| Eco mode | Uses at most 2 CPU threads (on by default). Turn it off for faster searches |
+| Stop | Cancels a running search |
 | Weights | How much ARTs, skill, basic, counter and defense matter |
 | First turn only | Optimizes the opening turn |
 | Broken enemy | Assumes the enemy is always Broken (vulnerable) |
@@ -37,5 +39,3 @@ Your settings and language are saved in your browser. Languages: Español, Engli
 
 The search is heuristic. It finds very strong trees but does not prove that no better one exists.
 For important builds, set Keystone sets to 0 and give it more polishing time.
-
-This is a fan-made tool.
