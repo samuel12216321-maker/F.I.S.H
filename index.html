@@ -335,23 +335,22 @@ function render() {
 }
 // wiki: everything listed here is read from DATA, so it always matches the calculator
 const W = {
-es:{guide:'Cómo se calcula el daño', keystone:'Keystones', sigil:'Sigilos de clase', corona:'Coronas', notable:'Notables', gate:'Puertas', search:'Buscar en la wiki', section:'Sección', empty:'No hay estrellas con ese texto. Prueba otra palabra.', off:'no cuenta en el cálculo', need:'Requiere', pts:'puntos', normal:'Multiplicador (ARTs / habilidad / básico)', first:'En opener', tough:'Aguante', counter:'Contraataque', crit:'según tu crítico', broken:'0.85, o 1.2 contra Broken', special:'Efecto especial sin valor en la calculadora',
+es:{guide:'Cómo se calcula el daño', keystone:'Keystones', sigil:'Sigilos de clase', corona:'Coronas', notable:'Notables', gate:'Puertas', search:'Buscar en la wiki', section:'Sección', empty:'No hay estrellas con ese texto. Prueba otra palabra.', need:'Requiere', pts:'puntos', normal:'Multiplicador (ARTs / habilidad / básico)', first:'En opener', tough:'Aguante', counter:'Contraataque', crit:'según tu crítico', broken:'0.85, o 1.2 contra Broken', special:'Efecto especial',
  text:[['Golpe','(545.5 + daño plano) × (1 + Might% + ATK%) × (1 + Perfect% + Jefes% + daño del tipo%) × (1 + Holy%) × (1 + Poder%) ÷ (1 + 0.4 × (1 − Pen%)) × bonos del árbol × Echo'],['Veneno','0.2 × golpe sin Echo × (1 + Potencia de estados%) × (1 + Daño de veneno%, equipo + árbol) × multiplicadores de veneno del árbol × F. Sale del daño del golpe, así que conviene subir los dos.'],['Venom chance','F = 3p ÷ (2p + 1), donde p es la probabilidad (0 a 1). En opener F = p.'],['Rendimientos decrecientes','El daño de veneno sobre 60% rinde menos: 60 + (d − 60) × 90 ÷ (d + 30). Los bonos % del árbol también se frenan al pasar su tope.'],['Límites','Penetración máxima 40%. Venom chance y crítico llegan hasta 100%.']]},
-en:{guide:'How damage is calculated', keystone:'Keystones', sigil:'Class sigils', corona:'Coronas', notable:'Notables', gate:'Gates', search:'Search the wiki', section:'Section', empty:'No star matches that text. Try another word.', off:'not counted in the math', need:'Requires', pts:'points', normal:'Multiplier (ARTs / skill / basic)', first:'In opener', tough:'Toughness', counter:'Counter', crit:'depends on your crit', broken:'0.85, or 1.2 against Broken', special:'Special effect with no value in the calculator',
+en:{guide:'How damage is calculated', keystone:'Keystones', sigil:'Class sigils', corona:'Coronas', notable:'Notables', gate:'Gates', search:'Search the wiki', section:'Section', empty:'No star matches that text. Try another word.', need:'Requires', pts:'points', normal:'Multiplier (ARTs / skill / basic)', first:'In opener', tough:'Toughness', counter:'Counter', crit:'depends on your crit', broken:'0.85, or 1.2 against Broken', special:'Special effect',
  text:[['Hit','(545.5 + flat damage) × (1 + Might% + ATK%) × (1 + Perfect% + Boss% + type damage%) × (1 + Holy%) × (1 + Power%) ÷ (1 + 0.4 × (1 − Pen%)) × tree bonuses × Echo'],['Venom','0.2 × hit without Echo × (1 + Ailment potency%) × (1 + Venom damage%, gear + tree) × tree venom multipliers × F. It comes from hit damage, so raise both.'],['Venom chance','F = 3p ÷ (2p + 1), where p is the chance (0 to 1). In opener F = p.'],['Diminishing returns','Venom damage above 60% is worth less: 60 + (d − 60) × 90 ÷ (d + 30). Tree % bonuses also slow down past their cap.'],['Limits','Armor pen caps at 40%. Venom chance and crit go up to 100%.']]},
-tl:{guide:'Paano kinakalkula ang damage', keystone:'Mga keystone', sigil:'Class sigils', corona:'Mga corona', notable:'Mga notable', gate:'Mga gate', search:'Maghanap sa wiki', section:'Seksyon', empty:'Walang tumugma. Subukan ang ibang salita.', off:'hindi kasama sa kalkula', need:'Kailangan', pts:'puntos', normal:'Multiplier (ARTs / skill / basic)', first:'Sa opener', tough:'Tibay', counter:'Counter', crit:'depende sa crit mo', broken:'0.85, o 1.2 laban sa Broken', special:'Espesyal na epekto na walang halaga sa calculator',
+tl:{guide:'Paano kinakalkula ang damage', keystone:'Mga keystone', sigil:'Class sigils', corona:'Mga corona', notable:'Mga notable', gate:'Mga gate', search:'Maghanap sa wiki', section:'Seksyon', empty:'Walang tumugma. Subukan ang ibang salita.', need:'Kailangan', pts:'puntos', normal:'Multiplier (ARTs / skill / basic)', first:'Sa opener', tough:'Tibay', counter:'Counter', crit:'depende sa crit mo', broken:'0.85, o 1.2 laban sa Broken', special:'Espesyal na epekto',
  text:[['Tama','(545.5 + flat damage) × (1 + Might% + ATK%) × (1 + Perfect% + Boss% + type damage%) × (1 + Holy%) × (1 + Power%) ÷ (1 + 0.4 × (1 − Pen%)) × bonus ng tree × Echo'],['Venom','0.2 × tama na walang Echo × (1 + Ailment potency%) × (1 + Venom damage%, gear + tree) × tree venom multipliers × F. Galing ito sa damage ng tama, kaya palakasin ang dalawa.'],['Venom chance','F = 3p ÷ (2p + 1), kung saan p ang tsansa (0 hanggang 1). Sa opener F = p.'],['Humihinang balik','Ang venom damage na lampas 60% ay mas mahina: 60 + (d − 60) × 90 ÷ (d + 30). Bumabagal din ang % ng tree lampas sa cap.'],['Limitasyon','Hanggang 40% ang armor pen. Hanggang 100% ang venom chance at crit.']]}};
 const STAT_NAMES = {crit:'crit', boss:'boss', perfect:'Perfect', art:'ARTs', skill:'skill', basic:'basic', first:'first hit', fresh:'fresh enemy', exec:'execute', high:'high HP', open:'open', poisoned:'vs poisoned', hp:'HP', dr:'damage reduction', heavy:'vs heavy hits', lowdr:'reduction at low HP', ub:'reduction (ub)', good:'reduction (good)', counter:'counter', dot:'venom damage', aoe:'AoE', late:'late fight', low:'low HP', fullE:'full energy', barrier:'barrier', heal:'healing', leech:'leech', regen:'regen', first_taken:'first hit taken'};
-const COUNTED = new Set(['u_crit','more_crit','u_boss','more_boss','u_perfect','more_perfect','u_art','more_art','u_skill','more_skill','u_basic','more_basic','more_poisoned','u_first','more_first','u_fresh','more_fresh','u_exec','more_exec','u_high','more_high','u_open','more_open','u_counter','counter_log','u_dot','venom_log','u_dr','u_heavy','u_lowdr','u_ub','u_good','less_low','less_barrier','less_heavy','less_ub','less_first','barrier','heal','leech','regen','u_hp']);
 const WIKI_TYPES = ['keystone','sigil','corona','notable','gate'];
 let wikiQuery = '', wikiType = 'guide';
 const fmt = x => +x.toFixed(3);
 function statText(col, v) {
-  const w = W[S.lang], note = COUNTED.has(col) ? '' : ` (${w.off})`;
-  if (col.endsWith('_log')) return `×${fmt(Math.exp(v))} ${col === 'counter_log' ? w.counter : 'venom'}${note}`;
+  const w = W[S.lang];
+  if (col.endsWith('_log')) return `×${fmt(Math.exp(v))} ${col === 'counter_log' ? w.counter : 'venom'}`;
   const key = col.replace(/^(u|more|less)_/, '');
   const name = col === 'less_first' ? STAT_NAMES.first_taken : STAT_NAMES[key] || key;
-  return `${col.startsWith('less_') ? '−' : '+'}${fmt(v)} ${name}${note}`;
+  return `${col.startsWith('less_') ? '−' : '+'}${fmt(v)} ${name}`;
 }
 function specialText(id) {
   const w = W[S.lang], out = [], {KS, OKS, FLAG, TOUGH, HPC} = DATA;
@@ -379,9 +378,9 @@ function starEffects(n) {
 }
 // game wiki (everything outside Umbra): items, classes and traits, icons are cut out of the sprite atlases
 const G = {
-  es: {tab:'Juego', items:'Objetos', classes:'Clases', traits:'Traits y razas', races:'Razas', all:'Todo', weapon:'Armas', armor:'Armaduras', accessory:'Accesorios', section:'Sección', cls:'Puede equiparlo', anyClass:'Cualquier clase', search:'Buscar en el juego', empty:'No hay resultados. Prueba otro filtro o palabra.', pick:'Selecciona un objeto para ver su ficha.', where:'Dónde conseguirlo', act:'Acto', boss:'jefe', top:'Es un objeto de botín superior (top drop), sin un acto fijo.', unknown:'El archivo del juego no indica un acto ni un jefe exclusivo para este objeto.', stats:'Stats base', noStats:'No tiene stats.', eclipse:'Nivel de Eclipse', mult:'Multiplicador', subs:'Substats posibles', noSubs:'No tiene substats.', fixed:'no escala con Eclipse', who:'Clases que lo equipan', nobody:'No es equipable.', load:'Cargar imágenes de sprites', missing:'Para ver las imágenes, ejecuta download_sprites.py junto a este archivo o carga los PNG aquí.'},
-  en: {tab:'Game', items:'Items', classes:'Classes', traits:'Traits and races', races:'Races', all:'All', weapon:'Weapons', armor:'Armor', accessory:'Accessories', section:'Section', cls:'Equippable by', anyClass:'Any class', search:'Search the game', empty:'No results. Try another filter or word.', pick:'Select an item to see its details.', where:'Where to get it', act:'Act', boss:'boss', top:'This is a top drop, with no fixed act.', unknown:'The game file lists no exclusive act or boss for this item.', stats:'Base stats', noStats:'It has no stats.', eclipse:'Eclipse level', mult:'Multiplier', subs:'Possible substats', noSubs:'It has no substats.', fixed:'does not scale with Eclipse', who:'Classes that can equip it', nobody:'Cannot be equipped.', load:'Load sprite images', missing:'To see the images, run download_sprites.py next to this file or load the PNGs here.'},
-  tl: {tab:'Laro', items:'Mga item', classes:'Mga class', traits:'Traits at lahi', races:'Mga lahi', all:'Lahat', weapon:'Sandata', armor:'Baluti', accessory:'Accessory', section:'Seksyon', cls:'Puwedeng gamitin ng', anyClass:'Kahit anong class', search:'Maghanap sa laro', empty:'Walang resulta. Subukan ang ibang filter o salita.', pick:'Pumili ng item para makita ang detalye.', where:'Saan makukuha', act:'Act', boss:'boss', top:'Top drop ito, walang takdang act.', unknown:'Walang eksklusibong act o boss para sa item na ito sa file ng laro.', stats:'Base stats', noStats:'Wala itong stats.', eclipse:'Antas ng Eclipse', mult:'Multiplier', subs:'Posibleng substats', noSubs:'Wala itong substats.', fixed:'hindi tumataas sa Eclipse', who:'Mga class na puwedeng gumamit', nobody:'Hindi masusuot.', load:'I-load ang sprite images', missing:'Para makita ang mga larawan, patakbuhin ang download_sprites.py sa tabi ng file na ito o i-load dito ang mga PNG.'}};
+  es: {tab:'Juego', items:'Objetos', classes:'Clases', traits:'Traits y razas', races:'Razas', all:'Todo', weapon:'Armas', armor:'Armaduras', accessory:'Accesorios', section:'Sección', cls:'Puede equiparlo', anyClass:'Cualquier clase', search:'Buscar en el juego', empty:'No hay resultados. Prueba otro filtro o palabra.', pick:'Selecciona un objeto para ver su ficha.', where:'Dónde conseguirlo', act:'Acto', boss:'jefe', top:'Botín superior (top drop).', stats:'Stats base', noStats:'No tiene stats.', eclipse:'Nivel de Eclipse', mult:'Multiplicador', subs:'Substats posibles', noSubs:'No tiene substats.', fixed:'no escala con Eclipse', who:'Clases que lo equipan', nobody:'No es equipable.'},
+  en: {tab:'Game', items:'Items', classes:'Classes', traits:'Traits and races', races:'Races', all:'All', weapon:'Weapons', armor:'Armor', accessory:'Accessories', section:'Section', cls:'Equippable by', anyClass:'Any class', search:'Search the game', empty:'No results. Try another filter or word.', pick:'Select an item to see its details.', where:'Where to get it', act:'Act', boss:'boss', top:'Top drop.', stats:'Base stats', noStats:'It has no stats.', eclipse:'Eclipse level', mult:'Multiplier', subs:'Possible substats', noSubs:'It has no substats.', fixed:'does not scale with Eclipse', who:'Classes that can equip it', nobody:'Cannot be equipped.'},
+  tl: {tab:'Laro', items:'Mga item', classes:'Mga class', traits:'Traits at lahi', races:'Mga lahi', all:'Lahat', weapon:'Sandata', armor:'Baluti', accessory:'Accessory', section:'Seksyon', cls:'Puwedeng gamitin ng', anyClass:'Kahit anong class', search:'Maghanap sa laro', empty:'Walang resulta. Subukan ang ibang filter o salita.', pick:'Pumili ng item para makita ang detalye.', where:'Saan makukuha', act:'Act', boss:'boss', top:'Top drop.', stats:'Base stats', noStats:'Wala itong stats.', eclipse:'Antas ng Eclipse', mult:'Multiplier', subs:'Posibleng substats', noSubs:'Wala itong substats.', fixed:'hindi tumataas sa Eclipse', who:'Mga class na puwedeng gumamit', nobody:'Hindi masusuot.'}};
 const atlasImages = {}, view = {section: 'items', category: 'all', cls: '', query: '', item: null, eclipse: 0};
 function atlasImage(id) {
   if (!atlasImages[id]) { atlasImages[id] = new Image(); atlasImages[id].src = `sprites/${id}.png`; }
@@ -399,7 +398,7 @@ function paintIcon(canvas) {
       ctx.drawImage(image, ox + x * f, oy + y * f, pw * f, ph * f, (64 - w * k) / 2 + sx * k, (64 - h * k) / 2 + sy * k, pw * k, ph * k);
     };
     if (image.complete && image.naturalWidth) draw();
-    else { image.addEventListener('load', draw, {once: true}); image.addEventListener('error', () => { const note = $('#noSprites'); if (note) note.hidden = false; }, {once: true}); }
+    else { image.addEventListener('load', draw, {once: true}); }
   }
 }
 const icon = sprite => sprite ? `<canvas width="64" height="64" data-sprite="${sprite}" aria-hidden="true"></canvas>` : '<span></span>';
@@ -428,7 +427,7 @@ function showDetail() {
   const item = GAME.items[view.item], [rname, rgb] = rarityOf(item);
   const sources = item.acts.map(i => { const [n, act, boss] = GAME.acts[i]; return `<p>${g.act} ${n}. ${act}, ${g.boss} ${boss}</p>`; }).join('');
   box.innerHTML = `${icon(item.sprite)}<h3 style="color:rgb(${rgb})">${item.name}</h3><small>${[rname, g[item.cat] || item.cat, item.cat === 'accessory' ? '' : item.slot, item.tier ? 'T' + item.tier : ''].filter(Boolean).join(', ')}</small><p>${item.desc}</p>
-<h4>${g.where}</h4>${sources || `<p>${item.top ? g.top : g.unknown}</p>`}
+${sources || item.top ? `<h4>${g.where}</h4>${sources || `<p>${g.top}</p>`}` : ''}
 <h4>${g.stats}</h4>${item.stats.length ? `<label>${g.eclipse}<input id="eclipse" type="number" min="0" max="9999" value="${view.eclipse}"></label><div id="statList"></div>` : `<p>${g.noStats}</p>`}
 <h4>${g.subs}</h4>${item.pool.length ? `<ul>${item.pool.map(([key, label, fixed]) => `<li>${label}${key === 'hpPct' ? ' %' : ''}${fixed ? ` <small>(${g.fixed})</small>` : ''}</li>`).join('')}</ul>` : `<p>${g.noSubs}</p>`}
 <h4>${g.who}</h4><p>${item.classes.map(c => GAME.classNames[c]).join(', ') || g.nobody}</p>`;
@@ -457,9 +456,8 @@ function showGame() {
     const races = GAME.races.filter(r => match(r)).map(([race, name, text]) => card('', race, name, [text])).join('');
     if (races) html += `<h3>${g.races}</h3>${races}`;
   }
-  const tools = view.section === 'traits' ? '' : `<p id="noSprites" hidden>${g.missing}</p><p><label>${g.load}<input id="spriteFiles" type="file" accept="image/png" multiple></label></p>`;
   const list = html || `<p>${g.empty}</p>`;
-  $('#gameView').innerHTML = `<h2>${g[view.section]}</h2>${tools}${items ? `<div class="split"><div>${list}</div><aside id="detail" aria-live="polite"></aside></div>` : list}`;
+  $('#gameView').innerHTML = `<h2>${g[view.section]}</h2>${items ? `<div class="split"><div>${list}</div><aside id="detail" aria-live="polite"></aside></div>` : list}`;
   paintVisible();
   if (items) {
     showDetail();
@@ -470,14 +468,6 @@ function showGame() {
       if (window.matchMedia('(max-width: 900px)').matches) $('#detail').scrollIntoView({behavior: 'smooth'});
     });
   }
-  if ($('#spriteFiles')) $('#spriteFiles').onchange = e => {
-    for (const file of e.target.files) {
-      const id = (file.name.match(/\d{6,}/) || [])[0];
-      if (!id) continue;
-      atlasImages[id] = new Image(); atlasImages[id].src = URL.createObjectURL(file);
-    }
-    showGame();
-  };
 }
 function setupGame() {
   const g = G[S.lang], option = ([value, label]) => `<option value="${value}">${label}</option>`;
