@@ -1,8 +1,8 @@
 
 ## https://samuel12216321-maker.github.io/F.I.S.H/
 
-##
-ITEM WIKI:https://samuel12216321-maker.github.io/F.I.S.H/items.html
+## ITEM WIKI
+## https://samuel12216321-maker.github.io/F.I.S.H/items.html
 
 # F.I.S.H. - Fast Ideal Star-path Helper
 
