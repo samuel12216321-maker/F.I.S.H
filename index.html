@@ -46,6 +46,7 @@ ol{columns:2 200px;max-height:300px;overflow:auto}li{cursor:pointer}li::marker{c
 .row[aria-pressed=true],.chips [aria-pressed=true]{border-color:var(--sun);color:var(--glow);box-shadow:inset 0 0 12px rgba(var(--rgb),.2)}
 #gameView canvas{width:64px;height:64px;min-width:0}#detail>canvas{width:96px;height:96px}
 #gameView .row canvas{width:40px;height:40px;flex:none;margin:0;border:1px solid var(--line);background:#0b0c0f}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:14px 0}.pager button:disabled{opacity:.4;cursor:default}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#game input[type=search]{width:100%}#gameView{min-width:0}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}#detail{position:static;max-height:none}}
 body{background:radial-gradient(ellipse at 50% 0,#1c1d23 0,var(--sky) 65%) fixed var(--sky);min-height:100vh}
@@ -384,7 +385,7 @@ tl:{guide:'Paano kinakalkula ang damage', keystone:'Mga keystone', sigil:'Class 
  text:[['Tama','(545.5 + flat damage) × (1 + Might% + ATK%) × (1 + Perfect% + Boss% + type damage%) × (1 + Holy%) × (1 + Power%) ÷ (1 + 0.4 × (1 − Pen%)) × bonus ng tree × Echo'],['Venom','0.2 × tama na walang Echo × (1 + Ailment potency%) × (1 + Venom damage%, gear + tree) × tree venom multipliers × F. Galing ito sa damage ng tama, kaya palakasin ang dalawa.'],['Venom chance','F = 3p ÷ (2p + 1), kung saan p ang tsansa (0 hanggang 1). Sa opener F = p.'],['Humihinang balik','Ang venom damage na lampas 60% ay mas mahina: 60 + (d − 60) × 90 ÷ (d + 30). Bumabagal din ang % ng tree lampas sa cap.'],['Limitasyon','Hanggang 40% ang armor pen. Hanggang 100% ang venom chance at crit.']]}};
 const STAT_NAMES = {crit:'crit', boss:'boss', perfect:'Perfect', art:'ARTs', skill:'skill', basic:'basic', first:'first hit', fresh:'fresh enemy', exec:'execute', high:'high HP', open:'open', poisoned:'vs poisoned', hp:'HP', dr:'damage reduction', heavy:'vs heavy hits', lowdr:'reduction at low HP', ub:'reduction (ub)', good:'reduction (good)', counter:'counter', dot:'venom damage', aoe:'AoE', late:'late fight', low:'low HP', fullE:'full energy', barrier:'barrier', heal:'healing', leech:'leech', regen:'regen', first_taken:'first hit taken'};
 const WIKI_TYPES = ['keystone','sigil','corona','notable','gate'];
-let wikiQuery = '', wikiType = 'guide';
+let wikiQuery = '', wikiType = 'guide', wikiPage = 1;
 const fmt = x => +x.toFixed(3);
 function statText(col, v) {
   const w = W[S.lang];
@@ -419,10 +420,10 @@ function starEffects(n) {
 }
 // game wiki (everything outside Umbra): items, classes and traits, icons are cut out of the sprite atlases
 const G = {
-  es: {tab:'Juego', items:'Objetos', classes:'Clases', traits:'Traits y razas', races:'Razas', all:'Todo', weapon:'Armas', armor:'Armaduras', accessory:'Accesorios', section:'Sección', cls:'Puede equiparlo', anyClass:'Cualquier clase', search:'Buscar en el juego', empty:'No hay resultados. Prueba otro filtro o palabra.', pick:'Selecciona un objeto para ver su ficha.', where:'Dónde conseguirlo', act:'Acto', boss:'jefe', top:'Botín superior (top drop).', stats:'Stats base', noStats:'No tiene stats.', eclipse:'Nivel de Eclipse', mult:'Multiplicador', subs:'Substats posibles', noSubs:'No tiene substats.', fixed:'no escala con Eclipse', who:'Clases que lo equipan', nobody:'No es equipable.'},
-  en: {tab:'Game', items:'Items', classes:'Classes', traits:'Traits and races', races:'Races', all:'All', weapon:'Weapons', armor:'Armor', accessory:'Accessories', section:'Section', cls:'Equippable by', anyClass:'Any class', search:'Search the game', empty:'No results. Try another filter or word.', pick:'Select an item to see its details.', where:'Where to get it', act:'Act', boss:'boss', top:'Top drop.', stats:'Base stats', noStats:'It has no stats.', eclipse:'Eclipse level', mult:'Multiplier', subs:'Possible substats', noSubs:'It has no substats.', fixed:'does not scale with Eclipse', who:'Classes that can equip it', nobody:'Cannot be equipped.'},
-  tl: {tab:'Laro', items:'Mga item', classes:'Mga class', traits:'Traits at lahi', races:'Mga lahi', all:'Lahat', weapon:'Sandata', armor:'Baluti', accessory:'Accessory', section:'Seksyon', cls:'Puwedeng gamitin ng', anyClass:'Kahit anong class', search:'Maghanap sa laro', empty:'Walang resulta. Subukan ang ibang filter o salita.', pick:'Pumili ng item para makita ang detalye.', where:'Saan makukuha', act:'Act', boss:'boss', top:'Top drop.', stats:'Base stats', noStats:'Wala itong stats.', eclipse:'Antas ng Eclipse', mult:'Multiplier', subs:'Posibleng substats', noSubs:'Wala itong substats.', fixed:'hindi tumataas sa Eclipse', who:'Mga class na puwedeng gumamit', nobody:'Hindi masusuot.'}};
-const atlasImages = {}, view = {section: 'items', category: 'all', cls: '', query: '', item: null, eclipse: 0};
+  es: {tab:'Juego', items:'Objetos', classes:'Clases', traits:'Traits y razas', races:'Razas', all:'Todo', weapon:'Armas', armor:'Armaduras', accessory:'Accesorios', section:'Sección', cls:'Puede equiparlo', rarity:'Rareza', anyRarity:'Todas las rarezas', anyClass:'Cualquier clase', search:'Buscar en el juego', empty:'No hay resultados. Prueba otro filtro o palabra.', pick:'Selecciona un objeto para ver su ficha.', where:'Dónde conseguirlo', act:'Acto', boss:'jefe', top:'Botín superior (top drop).', stats:'Stats base', noStats:'No tiene stats.', eclipse:'Nivel de Eclipse', mult:'Multiplicador', subs:'Substats posibles', noSubs:'No tiene substats.', fixed:'no escala con Eclipse', who:'Clases que lo equipan', nobody:'No es equipable.'},
+  en: {tab:'Game', items:'Items', classes:'Classes', traits:'Traits and races', races:'Races', all:'All', weapon:'Weapons', armor:'Armor', accessory:'Accessories', section:'Section', cls:'Equippable by', rarity:'Rarity', anyRarity:'All rarities', anyClass:'Any class', search:'Search the game', empty:'No results. Try another filter or word.', pick:'Select an item to see its details.', where:'Where to get it', act:'Act', boss:'boss', top:'Top drop.', stats:'Base stats', noStats:'It has no stats.', eclipse:'Eclipse level', mult:'Multiplier', subs:'Possible substats', noSubs:'It has no substats.', fixed:'does not scale with Eclipse', who:'Classes that can equip it', nobody:'Cannot be equipped.'},
+  tl: {tab:'Laro', items:'Mga item', classes:'Mga class', traits:'Traits at lahi', races:'Mga lahi', all:'Lahat', weapon:'Sandata', armor:'Baluti', accessory:'Accessory', section:'Seksyon', cls:'Puwedeng gamitin ng', rarity:'Rarity', anyRarity:'Lahat ng rarity', anyClass:'Kahit anong class', search:'Maghanap sa laro', empty:'Walang resulta. Subukan ang ibang filter o salita.', pick:'Pumili ng item para makita ang detalye.', where:'Saan makukuha', act:'Act', boss:'boss', top:'Top drop.', stats:'Base stats', noStats:'Wala itong stats.', eclipse:'Antas ng Eclipse', mult:'Multiplier', subs:'Posibleng substats', noSubs:'Wala itong substats.', fixed:'hindi tumataas sa Eclipse', who:'Mga class na puwedeng gumamit', nobody:'Hindi masusuot.'}};
+const atlasImages = {}, view = {section: 'items', category: 'all', cls: '', rarity: '', query: '', item: null, eclipse: 0, page: 1};
 function atlasImage(id) {
   if (!atlasImages[id]) { atlasImages[id] = new Image(); atlasImages[id].src = `sprites/${id}.png`; }
   return atlasImages[id];
@@ -478,28 +479,47 @@ ${sources || item.top ? `<h4>${g.where}</h4>${sources || `<p>${g.top}</p>`}` : '
   }
   box.querySelectorAll('[data-sprite]').forEach(paintIcon);
 }
+// pagination shared by both wikis: returns the entries of one page and its controls
+const PER_PAGE = 20;
+const PAGE_TEXT = {es: ['Anterior', 'Siguiente', 'Página', 'de'], en: ['Previous', 'Next', 'Page', 'of'], tl: ['Nakaraan', 'Susunod', 'Pahina', 'ng']};
+function paginate(list, page) {
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  page = Math.min(Math.max(page, 1), pages);
+  const [prev, next, word, of] = PAGE_TEXT[S.lang];
+  const pager = pages < 2 ? '' : `<nav class="pager"><button type="button" data-go="${page - 1}"${page === 1 ? ' disabled' : ''}>${prev}</button><span>${word} ${page} ${of} ${pages}</span><button type="button" data-go="${page + 1}"${page === pages ? ' disabled' : ''}>${next}</button></nav>`;
+  return {page, pager, shown: list.slice((page - 1) * PER_PAGE, page * PER_PAGE)};
+}
+function bindPager(box, go) {
+  box.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { go(+b.dataset.go); box.scrollIntoView({block: 'start'}); });
+}
 function showGame() {
   const g = G[S.lang], q = view.query.trim().toLowerCase(), match = (...v) => !q || v.flat(3).join(' ').toLowerCase().includes(q);
   const items = view.section === 'items';
   $('#itemFilters').hidden = !items;
-  let html = '';
+  let entries = [], races = [];
   if (items) {
-    html = GAME.items.map((item, i) => {
+    entries = GAME.items.map((item, i) => {
       if (view.category !== 'all' && item.cat !== view.category) return '';
       if (view.cls && !item.classes.includes(view.cls)) return '';
+      if (view.rarity && item.rarity !== +view.rarity) return '';
       if (!match(item.name, item.desc, item.slot, item.stats.map(s => s[1]))) return '';
       return `<button class="row" data-item="${i}" aria-pressed="${view.item === i}">${icon(item.sprite)}<span><b style="color:rgb(${rarityOf(item)[1]})">${item.name}</b><br><small>${[rarityOf(item)[0], g[item.cat] || item.cat].join(', ')}</small></span></button>`;
-    }).join('');
+    }).filter(Boolean);
   } else if (view.section === 'classes') {
-    html = GAME.classes.filter(r => match(r[0], r[1], r[4])).map(([name, blurb, hp, sprite, skills]) => card(sprite, name, `HP ${hp}`, [blurb, ...skills.map(([n, d]) => `<b>${n}.</b> ${d}`)])).join('');
+    entries = GAME.classes.filter(r => match(r[0], r[1], r[4])).map(([name, blurb, hp, sprite, skills]) => card(sprite, name, `HP ${hp}`, [blurb, ...skills.map(([n, d]) => `<b>${n}.</b> ${d}`)]));
   } else {
-    html = GAME.traits.filter(r => match(r)).map(([name, rarity, gain, cost]) => card('', name, rarity, [gain, cost])).join('');
-    const races = GAME.races.filter(r => match(r)).map(([race, name, text]) => card('', race, name, [text])).join('');
-    if (races) html += `<h3>${g.races}</h3>${races}`;
+    entries = GAME.traits.filter(r => match(r)).map(([name, rarity, gain, cost]) => card('', name, rarity, [gain, cost]));
+    races = GAME.races.filter(r => match(r)).map(([race, name, text]) => card('', race, name, [text]));
   }
-  const list = html || `<p>${g.empty}</p>`;
+  const {page, pager, shown: visible} = paginate([...entries, ...races], view.page);
+  view.page = page;
+  // the races heading goes before the first race on the page
+  const first = visible.findIndex(e => races.includes(e));
+  if (first >= 0) visible[first] = `<h3>${g.races}</h3>${visible[first]}`;
+  const list = (visible.join('') || `<p>${g.empty}</p>`) + pager;
   $('#gameView').innerHTML = `<h2>${g[view.section]}</h2>${items ? `<div class="split"><div>${list}</div><aside id="detail" aria-live="polite"></aside></div>` : list}`;
   paintVisible();
+  bindPager($('#gameView'), n => { view.page = n; showGame(); });
   if (items) {
     showDetail();
     document.querySelectorAll('[data-item]').forEach(b => b.onclick = () => {
@@ -516,13 +536,15 @@ function setupGame() {
   $('#game').innerHTML = `<input id="gameSearch" type="search" placeholder="${g.search}" aria-label="${g.search}">
 <label>${g.section}<select id="gameSection">${['items', 'classes', 'traits'].map(k => option([k, g[k]])).join('')}</select></label>
 <div id="itemFilters"><div class="chips">${['all', 'weapon', 'armor', 'accessory'].map(k => `<button type="button" data-category="${k}" aria-pressed="${view.category === k}">${g[k]}</button>`).join('')}</div>
-<label>${g.cls}<select id="classFilter">${option(['', g.anyClass])}${Object.entries(GAME.classNames).sort((a, b) => a[1].localeCompare(b[1])).map(option).join('')}</select></label></div>`;
-  $('#gameSearch').value = view.query; $('#gameSection').value = view.section; $('#classFilter').value = view.cls;
-  $('#gameSearch').oninput = e => { view.query = e.target.value; showGame(); };
-  $('#gameSection').onchange = e => { view.section = e.target.value; view.query = $('#gameSearch').value = ''; showGame(); };
-  $('#classFilter').onchange = e => { view.cls = e.target.value; showGame(); };
+<label>${g.cls}<select id="classFilter">${option(['', g.anyClass])}${Object.entries(GAME.classNames).sort((a, b) => a[1].localeCompare(b[1])).map(option).join('')}</select></label>
+<label>${g.rarity}<select id="rarityFilter">${option(['', g.anyRarity])}${[...new Set(GAME.items.map(i => i.rarity))].sort((a, b) => a - b).map(n => option([n, rarityOf({rarity: n})[0] || n])).join('')}</select></label></div>`;
+  $('#gameSearch').value = view.query; $('#gameSection').value = view.section; $('#classFilter').value = view.cls; $('#rarityFilter').value = view.rarity;
+  $('#gameSearch').oninput = e => { view.query = e.target.value; view.page = 1; showGame(); };
+  $('#gameSection').onchange = e => { view.section = e.target.value; view.query = $('#gameSearch').value = ''; view.page = 1; showGame(); };
+  $('#rarityFilter').onchange = e => { view.rarity = e.target.value; view.page = 1; showGame(); };
+  $('#classFilter').onchange = e => { view.cls = e.target.value; view.page = 1; showGame(); };
   document.querySelectorAll('[data-category]').forEach(b => b.onclick = () => {
-    view.category = b.dataset.category;
+    view.category = b.dataset.category; view.page = 1;
     document.querySelectorAll('[data-category]').forEach(x => x.setAttribute('aria-pressed', x === b));
     showGame();
   });
@@ -534,15 +556,18 @@ function showWiki() {
     $('#wikiView').innerHTML = `<h2>${w.guide}</h2>` + w.text.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('');
     return;
   }
-  const html = (q ? WIKI_TYPES : [wikiType]).map(type => {
-    const items = DATA.N.map((n, i) => [n, i]).filter(([n]) => n[3] === type).map(([n, i]) => {
+  const entries = (q ? WIKI_TYPES : [wikiType]).flatMap(type => {
+    return DATA.N.map((n, i) => [n, i]).filter(([n]) => n[3] === type).map(([n, i]) => {
       const title = n[0] === '-' ? n[11] : n[0], effects = starEffects(n);
       if (q && !`${title} ${n[11]} ${n[6]} ${effects.join(' ')}`.toLowerCase().includes(q)) return '';
       return `<article><button data-star="${i}"${marked.has(i) ? ' class="on"' : ''} aria-pressed="${marked.has(i)}">${title}</button> <small>${n[11]} ${n[6] === '-' ? '' : n[6]}. ${w.need} ${n[7]} ${w.pts}</small>${effects.map(e => `<p>${e}</p>`).join('')}</article>`;
-    }).join('');
-    return items && `<h3>${w[type]}</h3>${items}`;
-  }).join('');
-  $('#wikiView').innerHTML = html || `<p>${w.empty}</p>`;
+    }).filter(Boolean).map(html => [type, html]);
+  });
+  const {page, pager, shown: visible} = paginate(entries, wikiPage);
+  wikiPage = page;
+  const html = visible.map(([type, article], i) => (i && visible[i - 1][0] === type ? '' : `<h3>${w[type]}</h3>`) + article).join('');
+  $('#wikiView').innerHTML = html ? html + pager : `<p>${w.empty}</p>`;
+  bindPager($('#wikiView'), n => { wikiPage = n; showWiki(); });
   document.querySelectorAll('[data-star]').forEach(b => b.onclick = () => {
     const i = +b.dataset.star;
     if (marked.delete(i)) { b.classList.remove('on'); draw(shown, true); return; }
@@ -553,8 +578,8 @@ function setupWiki() {
   const w = W[S.lang];
   $('#wiki').innerHTML = `<input id="wikiSearch" type="search" placeholder="${w.search}" aria-label="${w.search}"><label>${w.section}<select id="wikiType">${['guide', ...WIKI_TYPES].map(k => `<option value="${k}">${w[k]}</option>`).join('')}</select></label>`;
   $('#wikiSearch').value = wikiQuery; $('#wikiType').value = wikiType;
-  $('#wikiSearch').oninput = e => { wikiQuery = e.target.value; showWiki(); };
-  $('#wikiType').onchange = e => { wikiType = e.target.value; wikiQuery = $('#wikiSearch').value = ''; showWiki(); };
+  $('#wikiSearch').oninput = e => { wikiQuery = e.target.value; wikiPage = 1; showWiki(); };
+  $('#wikiType').onchange = e => { wikiType = e.target.value; wikiQuery = $('#wikiSearch').value = ''; wikiPage = 1; showWiki(); };
   showWiki();
 }
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
