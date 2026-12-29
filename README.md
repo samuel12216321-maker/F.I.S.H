@@ -5,7 +5,7 @@
 ## https://samuel12216321-maker.github.io/F.I.S.H/items.html
 
 ## Eclipse´s compendium
-## https://samuel12216321-maker.github.io/F.I.S.H/eclipse_compendium.html
+## https://samuel12216321-maker.github.io/F.I.S.H/compendium.html
 # F.I.S.H. - Fast Ideal Star-path Helper
 
 A web tool that looks for the best Umbra (Eclipse) tree for your stats and tells you which stars to light, in order.
