@@ -1,4 +1,4 @@
-## UMBRA MAKER TOOL.
+## UMBRA MAKER TOOL
 ## https://samuel12216321-maker.github.io/F.I.S.H/
 
 ## Eclipse´s compendium
