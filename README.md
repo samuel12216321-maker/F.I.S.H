@@ -1,8 +1,5 @@
-
+## UMBRA MAKER TOOL
 ## https://samuel12216321-maker.github.io/F.I.S.H/
-
-## ITEM WIKI
-## https://samuel12216321-maker.github.io/F.I.S.H/items.html
 
 ## Eclipse´s compendium
 ## https://samuel12216321-maker.github.io/F.I.S.H/compendio.html
