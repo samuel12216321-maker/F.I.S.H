@@ -45,4 +45,5 @@ Your settings and language are saved in your browser. Languages: Español, Engli
 The search is heuristic. It finds very strong trees but does not prove that no better one exists.
 For important builds, set Keystone sets to 0 and give it more polishing time.
 
-have fun i love you :).
+have fun i love you :)
+
